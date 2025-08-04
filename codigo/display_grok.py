@@ -266,10 +266,7 @@ font = {
 
 # Convert x,y coordinates to NeoPixel index (assuming zigzag wiring)
 def xy_to_index(x, y):
-    if y % 2 == 0:
-        return y * 7 + x
-    else:
-        return y * 7 + (6 - x)
+        return y * 7 +  x
 
 # Clear the display
 def clear_display():
@@ -278,30 +275,48 @@ def clear_display():
     np.write()
 
 # Display a character at specified x position (0 for left, 4 for right)
-def display_char(char, x_pos, color=(255, 255, 255)):
+def display_char(char, x_pos, color=(255, 255, 255),back_color=(0,0,0)):
     if char not in font or x_pos not in [0, 4]:
+        print('Error en la posición x: ',x_pos)
         return
     
-    clear_display()
+    #clear_display()
     char_data = font[char]
     
     for y in range(5):  # 5 rows
         row = char_data[y]
         for x in range(3):  # 3 columns
+            idx = xy_to_index(x_pos+x, y)
             if row & (1 << (2 - x)):  # Check each bit
-                idx = xy_to_index(x_pos + x, y)
                 np[idx] = color
+            else:
+                np[idx] = back_color
     
     np.write()
 
+def show_number(valor,color):
+    if valor<0 or valor>100 :
+        print('No implementado...todavía')
+        return
+
+    decena = valor//10
+    unidad = valor%10
+    display_char(str(decena),0,color)
+    display_char(str(unidad),4,color)
+    
 # Example usage
 def main():
     brillo = 50
+    for i in range(100):
+        show_number(i,color=(brillo,brillo,brillo))
+        time.sleep(0.1)
+        
     while True:
         for i in range(10):
             color = (brillo,brillo,brillo)
-            display_char(' ',4,color)
             display_char(str(i),0,color)
+            time.sleep(0.5)
+            display_char(str(9-i),4,color) 
             time.sleep(0.5)
         # Display 'A' on left side (x=0)
         display_char('A', 0, (brillo, 0, 0))  # Red

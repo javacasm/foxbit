@@ -270,9 +270,6 @@ font = {
 
 # Convert x,y coordinates to NeoPixel index (zigzag wiring)
 def xy_to_index(x, y):
-    if y % 2 == 0:
-        return y * 7 + x
-    else:
         return y * 7 + (6 - x)
 
 # Clear the display

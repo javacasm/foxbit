@@ -8,10 +8,7 @@
 
 [Foxbit documentation](https://docs.keyestudio.com/projects/FB0001/en/latest/index.html)
 
-
-El**Foxbit**es una placa de desarrollo multifuncional basada en el núcleo ESP32, diseñada para entusiastas de la educación, los creadores y la electrónica.Es adecuado para diversos escenarios, incluidos Internet de las cosas (IoT), educación STEAM, control inteligente y proyectos de bricolaje.Integra un potente chip microcontrolador ESP32, admite comunicación de modo dual a través de Wi-Fi y Bluetooth, ofrece alto rendimiento y bajo consumo de energía y proporciona un amplio conjunto de periféricos para satisfacer diversas necesidades, desde principiantes hasta desarrolladores profesionales.
-
-  
+El **Fox:bit** es una placa de desarrollo multifuncional basada en el núcleo ESP32, diseñada para entusiastas de la educación, los creadores y la electrónica.Es adecuado para diversos escenarios, incluidos Internet de las cosas (IoT), educación STEAM, control inteligente y proyectos de bricolaje.Integra un potente chip microcontrolador ESP32, admite comunicación de modo dual a través de Wi-Fi y Bluetooth, ofrece alto rendimiento y bajo consumo de energía y proporciona un amplio conjunto de periféricos para satisfacer diversas necesidades, desde principiantes hasta desarrolladores profesionales.
 
 ## **Características**
 
@@ -62,3 +59,4 @@ El**Foxbit**es una placa de desarrollo multifuncional basada en el núcleo ESP32
 ## Ejemplos
 
 * IDEA: Usar medida de consumo con la pantalla encendida y distintos niveles de brillo. Calibrar usando el medidor de consumo USB
+* [Ejemplos de la documentación de Keyestudio](https://github.com/javacasm/foxbit/tree/main/codigo)
